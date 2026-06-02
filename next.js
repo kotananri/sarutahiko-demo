@@ -1,0 +1,13 @@
+const data=[
+{kind:'sale',area:'別府市',features:['温泉付き','戸建','庭'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/05/S__34463769_0-768x1024.jpg',title:'別府市大観山町戸建て4SDK',price:'1,400万円',address:'別府市大観山町',desc:'温泉付き。庭広めの魅力ある物件です。'},
+{kind:'sale',area:'別府市',features:['温泉付き','土地'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/04/S__32497672_0-768x576.jpg',title:'別府市新別府町 住宅用地',price:'950万円',address:'別府市新別府',desc:'温泉付き。日当り良好、朝日小学校校区。'},
+{kind:'sale',area:'別府市',features:['土地','建築条件なし'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/03/IMG_9061.jpg',title:'別府市天満町 約70.99坪 住宅用地',price:'1,800万円',address:'別府市天満町',desc:'整形地。新築住宅用地に。建築条件無し。'},
+{kind:'rent',area:'別府市',features:['駐車場','メゾネット'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2024/02/F0118947-5801-4CF6-9006-9C3729CF9F46-768x1024.jpg',title:'別府市南立石本町 賃貸アパート',price:'4.6万円',address:'別府市南立石本町',desc:'角部屋で駐車場1台分無料。'},
+{kind:'rent',area:'別府市',features:['駐車場'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2022/06/2CA66EFD-C5E6-49F3-9A51-C9DE14A8A5DD-768x453.png',title:'別府市北浜さかえ駐車場',price:'1.1万円',address:'別府市北浜3丁目',desc:'別府駅・飲食店・旅館ホテルなど徒歩圏内。'},
+{kind:'sale',area:'大分市',features:['戸建','投資用'],img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/02/08A8399F-1251-4FE3-8180-ACFE7CD0D944-768x1024.jpg',title:'大分市明野高尾2丁目 3LDK戸建',price:'2,700万円',address:'大分市明野高尾2丁目',desc:'築浅戸建オーナーチェンジ物件。駐車場3台分可能。'}];
+let fav=0;
+function render(items=data){document.getElementById('cards').innerHTML=items.map((p,i)=>`<article class="property"><div class="thumb"><img src="${p.img}" alt="${p.title}"><button class="fav" onclick="addFav()">♡</button></div><div class="property-body"><div class="labels"><span>${p.kind==='sale'?'売買':'賃貸'}</span>${p.features.slice(0,3).map(f=>`<span>${f}</span>`).join('')}</div><h3>${p.title}</h3><p class="price">${p.price}</p><p class="address">${p.address}</p><p>${p.desc}</p><div class="property-actions"><a href="#contact">問い合わせ</a><a href="#">詳細を見る</a></div></div></article>`).join('')}
+function filterCards(){const k=document.getElementById('kind').value,a=document.getElementById('area').value,f=document.getElementById('feature').value;render(data.filter(p=>(k==='all'||p.kind===k)&&(a==='all'||p.area===a)&&(f==='all'||p.features.includes(f))))}
+function addFav(){fav++;document.querySelector('.header-actions a').textContent=`♡ ${fav}`}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.kind==='sell') location.hash='sell'; else {document.getElementById('kind').value=b.dataset.kind;filterCards();}})
+render();

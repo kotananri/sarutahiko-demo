@@ -1,10 +1,11 @@
-
-const grid=document.getElementById('propertyGrid');
-function renderProps(type='all'){
- const list=(window.PROPERTIES||[]).filter(p=>type==='all'||p.type===type).slice(0,12);
- grid.innerHTML=list.map(p=>`<a class="property-card" href="${p.link}" target="_blank" rel="noopener"><img src="${p.img}" alt="${p.title}"><div><span>${p.type}</span><h3>${p.title}</h3></div></a>`).join('');
-}
-document.querySelectorAll('.property-filter button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.property-filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProps(btn.dataset.type)}));
-renderProps();
-const news=document.getElementById('newsList');
-news.innerHTML=(window.NEWS||[]).map(n=>`<li><a href="${n.link}" target="_blank" rel="noopener"><time>${n.date}</time><span>${n.title}</span></a></li>`).join('');
+const properties=[
+{type:'賃貸',status:'募集中',title:'別府市南立石本町 賃貸アパート',price:'4.6万円',num:4.6,addr:'別府市南立石本町',desc:'杉乃井ホテルすぐ近くのメゾネットタイプ。角部屋で駐車場1台分無料。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2024/02/F0118947-5801-4CF6-9006-9C3729CF9F46-768x1024.jpg',tags:['角部屋','駐車場無料','メゾネット']},
+{type:'賃貸',status:'空き有',title:'別府市北浜さかえ駐車場',price:'1.1万円',num:1.1,addr:'別府市北浜3丁目',desc:'別府駅・飲食店・旅館ホテルなど徒歩圏内。令和8年5月29日現在、2台空き有。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2022/06/2CA66EFD-C5E6-49F3-9A51-C9DE14A8A5DD-768x453.png',tags:['駐車場','駅徒歩圏','空き有']},
+{type:'売買',status:'NEW',title:'別府市大観山町戸建て4SDK',price:'1,400万円',num:1400,addr:'別府市大観山町',desc:'温泉付き。庭広めの魅力ある物件です。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/05/S__34463769_0-768x1024.jpg',tags:['温泉付き','庭広め','戸建']},
+{type:'売買',status:'販売中',title:'別府市新別府町 住宅用地',price:'950万円',num:950,addr:'別府市新別府',desc:'温泉付きなので毎日温泉ざんまい。日当り良好、朝日小学校校区。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/04/S__32497672_0-768x576.jpg',tags:['温泉付き','土地','日当り良好']},
+{type:'売買',status:'販売中',title:'別府市天満町 約70.99坪 住宅用地',price:'1,800万円',num:1800,addr:'別府市天満町1490番',desc:'整形地。新築住宅用地に。境川小学校・中部中学校校区、建築条件無し。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/03/IMG_9061.jpg',tags:['土地','建築条件なし','整形地']},
+{type:'売買',status:'値下げ',title:'別府市中須賀元町 2階建3LDK',price:'2,980万円',num:2980,addr:'別府市中須賀元町',desc:'築浅3LDK。20帖の開放的なLDK、オール電化住宅。',img:'https://sarutahiko-fudosan.jp/wp-content/uploads/2026/02/D2612993-61B0-4BCF-9D41-FA3AE3683722-768x576.jpg',tags:['値下げ','築浅','オール電化']}
+];
+const grid=document.getElementById('propertyGrid'), q=document.getElementById('q'), type=document.getElementById('type'), price=document.getElementById('price');
+function render(){const kw=q.value.trim();let items=properties.filter(p=>{const hay=[p.title,p.addr,p.desc,...p.tags,p.type,p.status].join(' ');const typeOk=type.value==='all'||p.type===type.value;const priceOk=price.value==='all'||(price.value==='under1000'?p.num<1000:p.num>=1000);return typeOk&&priceOk&&(!kw||hay.includes(kw));});grid.innerHTML=items.map(p=>`<article class="card"><img src="${p.img}" alt="${p.title}"><div class="card-body"><div class="tags"><span class="tag gold">${p.status}</span><span class="tag">${p.type}</span>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><h3>${p.title}</h3><p class="price">${p.price}</p><p><b>住所</b> ${p.addr}</p><p>${p.desc}</p><a class="btn ghost" href="tel:0977857966">この物件を問い合わせる</a></div></article>`).join('')||'<p>条件に一致する物件がありません。</p>'}
+[q,type,price].forEach(el=>el.addEventListener('input',render));render();

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サルタヒコ不動産 NEXT｜反響を増やす不動産サイト案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="next.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#top"><b>SARUTAHIKO</b><span>REAL ESTATE</span></a>
+  <nav><a href="#search">探す</a><a href="#sell">売る</a><a href="#inheritance">相続</a><a href="#features">機能</a></nav>
+  <div class="header-actions"><a href="#favorite">♡ 0</a><a class="line" href="#contact">LINE相談</a></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"><img src="https://sarutahiko-fudosan.jp/wp-content/uploads/2024/04/top_b-1024x683.jpg" alt=""></div>
+  <div class="hero-content">
+    <p class="tagline">BEPPU LOCAL PROPERTY PLATFORM</p>
+    <h1>別府の物件を、<br>もっと探しやすく。<br>もっと相談しやすく。</h1>
+    <p>売買・賃貸・売却・相続まで。地域密着の強みはそのままに、スマホで探して、その場で問い合わせにつながるサイトへ。</p>
+  </div>
+  <div class="hero-search" id="search">
+    <div class="tabs"><button class="active" data-kind="all">すべて</button><button data-kind="sale">買う</button><button data-kind="rent">借りる</button><button data-kind="sell">売る・査定</button></div>
+    <div class="search-grid"><select id="kind"><option value="all">種別すべて</option><option value="sale">売買</option><option value="rent">賃貸</option></select><select id="area"><option value="all">エリアすべて</option><option>別府市</option><option>大分市</option></select><select id="feature"><option value="all">こだわり条件</option><option>温泉付き</option><option>駐車場</option><option>土地</option><option>ペット相談</option></select><button onclick="filterCards()">検索する</button></div>
+    <div class="quick"><button>♨ 温泉付き</button><button>🏠 戸建</button><button>🌿 土地</button><button>🚗 駐車場</button><button>🐾 ペット相談</button></div>
+  </div>
+</section>
+
+<section class="dashboard">
+  <article><span>新着</span><b>3件</b><small>今月更新</small></article><article><span>温泉付き</span><b>4件</b><small>別府ならでは</small></article><article><span>売却相談</span><b>無料</b><small>査定フォーム対応</small></article><article><span>相続相談</span><b>窓口一本化</b><small>専門家連携</small></article>
+</section>
+
+<section class="section properties">
+  <div class="section-title"><p>PROPERTY</p><h2>おすすめ物件</h2><span>写真・タグ・お気に入り・問い合わせを1画面に集約。</span></div>
+  <div class="property-grid" id="cards"></div>
+</section>
+
+<section id="sell" class="sell-section">
+  <div class="sell-copy"><p>SELL / ASSESSMENT</p><h2>売却・買取の相談をサイト上で受け付け。</h2><span>今のサイトに足すなら、一番ビジネスに効くのは「売却査定フォーム」です。買主向けだけでなく、売主からの反響を取れるようになります。</span></div>
+  <form class="sell-form"><label>物件所在地<input placeholder="例：別府市鶴見"></label><label>物件種別<select><option>戸建</option><option>土地</option><option>マンション</option><option>アパート</option></select></label><label>相談内容<select><option>売却価格を知りたい</option><option>買取を相談したい</option><option>相続した物件を相談したい</option></select></label><label>連絡先<input placeholder="電話番号またはメール"></label><button type="button">無料査定を依頼する</button></form>
+</section>
+
+<section id="inheritance" class="inheritance-section">
+  <div class="inheritance-card"><p>INHERITANCE</p><h2>相続不動産の「何から始める？」を整理。</h2><ul><li>空き家を売るべきか貸すべきか相談</li><li>共有名義・遺産分割前の相談</li><li>相続登記後の売却・買取相談</li><li>弁護士・税理士・社労士との連携導線</li></ul><a href="#contact">相続相談へ</a></div>
+  <div class="inheritance-flow"><div><b>01</b><span>状況確認</span></div><div><b>02</b><span>物件調査</span></div><div><b>03</b><span>専門家連携</span></div><div><b>04</b><span>売却・活用提案</span></div></div>
+</section>
+
+<section id="features" class="section feature-section">
+  <div class="section-title"><p>NEW FUNCTIONS</p><h2>現サイトに対して追加できる機能</h2></div>
+  <div class="feature-list">
+    <article><b>01</b><h3>物件検索の強化</h3><p>価格・エリア・種別・温泉付き・校区・ペット可などで絞り込み。</p></article>
+    <article><b>02</b><h3>お気に入り保存</h3><p>気になる物件を保存し、まとめて問い合わせ。スマホ利用者に強い。</p></article>
+    <article><b>03</b><h3>LINE相談ボタン</h3><p>電話が苦手な人でも問い合わせやすい。内覧予約にもつなげられる。</p></article>
+    <article><b>04</b><h3>売却査定フォーム</h3><p>買主だけでなく売主反響を取れる。買取・仲介の相談獲得に有効。</p></article>
+    <article><b>05</b><h3>相続相談導線</h3><p>専門性のある相談を別ページ化し、空き家・相続不動産の相談を増やす。</p></article>
+    <article><b>06</b><h3>管理画面</h3><p>物件登録、成約済、値下げ、新着表示を簡単に更新できる。</p></article>
+  </div>
+</section>
+
+<section class="local-content">
+  <div><p>LOCAL CONTENT</p><h2>物件だけでなく、別府で暮らす情報も発信。</h2></div>
+  <div class="articles"><article><span>AREA</span><h3>大観山町・鶴見エリアの暮らし</h3></article><article><span>CHECK</span><h3>温泉付き物件を買う前の確認点</h3></article><article><span>SELL</span><h3>別府市で空き家を売るときの流れ</h3></article></div>
+</section>
+
+<section id="contact" class="contact"><p>CONTACT</p><h2>電話・LINE・フォーム、好きな方法で相談。</h2><div><a href="tel:0977857966">電話する</a><a href="#">LINEで相談</a><a href="#sell">査定フォーム</a></div></section>
+</main>
+<footer>Demo proposal / Sarutahiko Real Estate NEXT</footer>
+<script src="next.js"></script>
+</body>
+</html>
